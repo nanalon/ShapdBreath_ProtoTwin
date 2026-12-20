@@ -1,0 +1,312 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shaped Breath</title>
+    <meta name="description" content="Shaped Breath: a soft robotic sleeve you grow with your hand and shape with your breath. Slides, a film of one session, and the live simulation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-cdcsoyzx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B9YLeTb5.css">
+  <div id="deck">
+      <!-- 1 Title -->
+      <section class="s title-slide on" data-title="Title">
+        <div class="stack">
+          <p class="eyebrow">Studilac · soft robotic sleeve</p>
+          <h1>Shaped <em>Breath</em></h1>
+          <p>Grow it with your hand. Shape it with your <em>breath</em>.</p>
+          <p class="m small">A soft silicone sleeve that wraps your arm and grows roots where you pull, as thick as you breathe.</p>
+        </div>
+        <figure class="shot"><img data-img="hero" alt="The sleeve on a forearm, milky-pink roots with soft rings, swollen where a long breath in shaped them, a hand pinching one root to pull it longer" /></figure>
+      </section>
+
+      <!-- Midterm checklist -->
+      <section class="s check-slide" data-title="Checklist">
+        <p class="eyebrow">Assignment 02 · Parametric proto-twin · midterm</p>
+        <h2>What is in this <em>presentation</em></h2>
+        <ol class="checklist" id="checklist"></ol>
+        <p class="small m">Click a slide name to go there. ← → or click the edges to move through the slides. The last slide runs the simulation.</p>
+      </section>
+
+      <!-- 2 At a glance -->
+      <section class="s poster" data-title="At a glance" id="poster"></section>
+
+      <!-- 3 Hypothesis -->
+      <section class="s" data-title="Hypothesis">
+        <p class="eyebrow">01 · Studilac</p>
+        <p class="big">Everyone is born making. <em>Skill</em> is the gate that closes the door.</p>
+        <p>Here nobody needs a skill. Your hand gives the direction and the length, your breath gives the thickness, and the silicone gives the beauty. The shape grows <em>between</em> you and the sleeve.</p>
+        <div class="chips"><span>hand: where + how long</span><span>breath: how thick</span><span>silicone: the beauty</span><span>nothing to learn</span></div>
+      </section>
+
+      <!-- 4 Made together -->
+      <section class="s" data-title="Together">
+        <p class="eyebrow">02 · You and the sleeve</p>
+        <p class="big">The shape grows <em>between</em> you and the sleeve.</p>
+        <p>It holds one arm, your other hand grows it, your breath fills it. Three ways in, one body: the shape is never the same twice.</p>
+        <div class="cards c2">
+          <div class="card then"><h3>Homo Viridis (Christiansen et al., 2020)</h3><p>A silicone sleeve swells on your arm when someone touches a plant. Visitors felt "it touches me back", but it moved the same way every time.</p></div>
+          <div class="card now"><h3>Shaped Breath</h3><p>Here the movement is yours: where you pull, how long, and how deeply you breathe. Every visitor leaves a different shape.</p></div>
+        </div>
+      </section>
+
+      <!-- 5 The object -->
+      <section class="s" data-title="The object">
+        <div class="row render-left">
+          <figure class="shot tall"><img data-img="wearer" alt="Seen by the wearer: the sleeve on the left forearm, roots spreading, the right hand pinching one" /><figcaption>seen by the wearer</figcaption></figure>
+          <div class="stack">
+            <p class="eyebrow">03 · The object</p>
+            <h2>A sleeve that grows <em>roots</em></h2>
+            <p class="small" id="idea"></p>
+            <div class="facts" id="facts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Film -->
+      <section class="s live-slide" data-title="Film">
+        <p class="eyebrow">04 · One session · film</p>
+        <div class="live" id="film">
+          <video id="film-video" muted playsinline preload="auto"></video>
+          <div class="live-caption"><span class="num" id="film-num"></span><h3 id="film-title"></h3><p id="film-text"></p></div>
+          <div class="live-controls interactive">
+            <button class="round" id="film-play" aria-label="Play or pause">❚❚</button>
+            <div id="film-chapters" class="chapters"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 Put it on -->
+      <section class="s" data-title="Put it on">
+        <p class="eyebrow">05 · From the rod to the arm</p>
+        <h2>It <em>wraps</em>, then it grips</h2>
+        <div class="pics p4" id="steps"></div>
+      </section>
+
+      <!-- 8 Your hand -->
+      <section class="s hand-slide" data-title="Your hand">
+        <div class="row render-left">
+          <figure class="shot tall"><img data-img="step-grow" alt="The free hand pinching a root tip and pulling it longer" /><figcaption>pinch a bud, pull: it grows where you pull</figcaption></figure>
+          <div class="stack">
+            <p class="eyebrow">06 · Your hand: where and how long</p>
+            <table class="rules-table" id="hand"></table>
+            <div class="cards c2 tight root-cards" id="root"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 Your breath -->
+      <section class="s" data-title="Your breath">
+        <div class="row render-left">
+          <div class="breath-grid" id="breath-grid">
+            <figure class="shot vid"><video id="breath-video" muted loop playsinline preload="auto"></video><figcaption>normal breathing · every bud and root breathes a little</figcaption></figure>
+          </div>
+          <div class="stack">
+            <p class="eyebrow">07 · Your breath: how thick</p>
+            <div class="breath-rows" id="breath"></div>
+            <p class="small m" id="breath-sensor"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 Shapes you can make -->
+      <section class="s shapes-slide" data-title="Shapes">
+        <div class="shapes-head">
+          <p class="eyebrow">08 · Shapes you can make</p>
+          <h2>Your hand gives the <em>direction</em>, your breath the <em>thickness</em></h2>
+          <p class="small">Six examples, each grown with the real segment model: at most 25 cm long, at most 65° of bend per 5 cm. The dashed line is your hand: where you pull, the root goes.</p>
+        </div>
+        <div class="shapes" id="shapes"></div>
+      </section>
+
+      <!-- People: three visitors, three shapes -->
+      <section class="s people-slide" data-title="People">
+        <div class="people-head">
+          <p class="eyebrow">09 · What visitors made</p>
+          <h2>Three people, three <em>shapes</em></h2>
+          <p class="small m" id="people-intro"></p>
+        </div>
+        <div class="people" id="people"></div>
+      </section>
+
+      <!-- How it works: the system -->
+      <section class="s system-slide" data-title="How it works">
+        <div class="sys-head">
+          <p class="eyebrow">10 · The system · sense → remember → decide → respond → explain ↺</p>
+          <h2>How it <em>works</em></h2>
+        </div>
+        <div class="system" id="system"></div>
+        <p class="sys-legend" id="sys-legend"></p>
+      </section>
+
+      <!-- Parameters: constants, variables, parameters, constraints -->
+      <section class="s params-slide" data-title="Parameters">
+        <p class="eyebrow">11 · Parametric language · drag them in the simulation</p>
+        <h2>What stays, what can <em>change</em></h2>
+        <div class="ptable" id="ptable"></div>
+        <p class="small m">In plain words: a changing situation (your breath, your hand) + an adjustable decision (the parameters) + a rule + a limit = what the sleeve does.</p>
+      </section>
+
+      <!-- Rules: thresholds, relationships, states -->
+      <section class="s rules-slide" data-title="Rules">
+        <p class="eyebrow">12 · Thresholds · relationships · states</p>
+        <h2>When does it <em>change</em>?</h2>
+        <div class="rules-grid">
+          <div class="card"><h3>Thresholds <small>at what point the behaviour switches</small></h3><table class="thr" id="thresholds"></table></div>
+          <div class="card"><h3>Relationships <small>if this changes, what else changes?</small></h3><ul class="rel" id="relations"></ul></div>
+        </div>
+        <ol class="states" id="states"></ol>
+      </section>
+
+      <!-- Possibility space: one system, other parameters -->
+      <section class="s possible-slide" data-title="Possibility space">
+        <div class="poss-head">
+          <p class="eyebrow">13 · Possibility space · one system, many valid outcomes</p>
+          <h2>The same hand, the same breath, other <em>parameters</em></h2>
+          <p class="small m">Same visitor, same gesture, same breath: the hand asks for a tight curl and the visitor breathes in long half way. What changes is the sleeve itself, two values a designer can tune: how far one 5 cm segment can bend (stiffer or softer pouches) and how far the flesh can swell (the knit layer in the skin). Stiff segments cannot close the curl; soft ones close it tighter; a small swell keeps the root slim. One system, many valid outcomes.</p>
+        </div>
+        <div class="poss" id="poss"></div>
+      </section>
+
+      <!-- Three scenarios -->
+      <section class="s scen-slide" data-title="Scenarios">
+        <p class="eyebrow">14 · Scenario lab · tested in the simulation (Scenarios panel)</p>
+        <h2>Not only the ideal <em>condition</em></h2>
+        <div class="scens" id="scens"></div>
+      </section>
+
+      <!-- 11 Material -->
+      <section class="s" data-title="Material">
+        <div class="row render-right">
+          <div class="stack">
+            <p class="eyebrow">15 · Material and colour</p>
+            <h2>Milky pink, with rings that <em>breathe</em></h2>
+            <p class="small" id="look"></p>
+            <div class="swatches" id="swatches"></div>
+          </div>
+          <figure class="shot tall"><img data-img="roots" alt="Close-up of the roots: milky silicone, soft pink rings, swollen and thin parts" /><figcaption>close-up · each part keeps the breath it grew with</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 11 Inside -->
+      <section class="s" data-title="Inside">
+        <p class="eyebrow">16 · Inside · cut through</p>
+        <div class="inside-grid">
+          <div class="svgbox big" id="svg-sleeve"></div>
+          <div class="stack">
+            <div class="svgbox" id="svg-root"></div>
+            <div class="svgbox" id="svg-dock"></div>
+          </div>
+          <div class="groups" id="groups"></div>
+        </div>
+      </section>
+
+      <!-- Future hardware map -->
+      <section class="s hw-slide" data-title="Hardware map">
+        <p class="eyebrow">17 · Future hardware map · sensors → controller → actuators</p>
+        <h2>What it would be built <em>from</em></h2>
+        <div class="hw" id="hw"></div>
+        <p class="hw-limits" id="hw-limits"></p>
+      </section>
+
+      <!-- 12 Making -->
+      <section class="s make" data-title="Making">
+        <p class="eyebrow">18 · How it's built</p>
+        <div class="cards c3 tight" id="making"></div>
+        <table class="mat-table" id="materials"></table>
+      </section>
+
+      <!-- 13 Engineering -->
+      <section class="s eng" data-title="Engineering">
+        <div class="eng-head">
+          <p class="eyebrow">19 · Engineering · each number checked against research</p>
+          <h2>Can it really be <em>made</em>?</h2>
+        </div>
+        <div class="eng-grid">
+          <table class="eng-table" id="eng"></table>
+          <div class="stack eng-side">
+            <div class="card"><h3>What the arm feels <small>mmHg</small></h3><div id="arm-scale"></div></div>
+            <div class="card"><h3>Sizes that fit</h3><div class="eng-facts" id="eng-fit"></div></div>
+            <div class="card"><h3>Before it is sold</h3><p id="certify"></p></div>
+          </div>
+        </div>
+        <p class="eng-src" id="eng-src"></p>
+      </section>
+
+      <!-- Playtest revision -->
+      <section class="s rev-slide" data-title="Revisions">
+        <p class="eyebrow">20 · Playtest revision · what testing changed</p>
+        <h2>Tested, then <em>changed</em></h2>
+        <div class="rev-main" id="rev-main"></div>
+        <table class="rev-table" id="rev-table"></table>
+        <p class="rev-final" id="rev-final"></p>
+      </section>
+
+      <!-- 14 At the end -->
+      <section class="s" data-title="At the end">
+        <div class="row render-right">
+          <div class="stack">
+            <p class="eyebrow">21 · At the end · its sound</p>
+            <h2>It breathes out, lets go, and goes <em>home</em></h2>
+            <div class="card"><h3 style="color: var(--blush)">What you keep</h3><p id="keep"></p></div>
+            <div class="card"><h3 class="sound-word">Sound: only its breath</h3><p id="sound"></p></div>
+          </div>
+          <figure class="shot tall"><img data-img="docked" alt="The sleeve back on the steel rod of the stone dock, its buds breathing" /><figcaption>back on the rod, until the next person</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 15 For museums -->
+      <section class="s product" data-title="For museums">
+        <p class="eyebrow">22 · The product · a museum exhibit</p>
+        <h2>A living exhibit, about <em id="visits"></em> sessions a day</h2>
+        <div class="row prod">
+          <div class="stack">
+            <div class="card"><h3 style="color: var(--blush)">Who buys it</h3><p id="buyer"></p></div>
+            <table class="mat-table cost" id="cost"></table>
+          </div>
+          <div class="stack">
+            <div class="card"><h3 class="form-word">Safe</h3><ul class="plain" id="safety"></ul></div>
+            <div class="card"><h3 class="sound-word">Easy to look after</h3><ul class="plain" id="care"></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16 Limits + sources -->
+      <section class="s" data-title="Limits">
+        <p class="eyebrow">23 · Honest limits · sources</p>
+        <div class="row" style="align-items: start">
+          <ul class="plain" id="limits"></ul>
+          <ul class="sources" id="sources"></ul>
+        </div>
+      </section>
+
+      <!-- 17 Try it -->
+      <section class="s live-slide" data-title="Try it">
+        <p class="eyebrow">24 · Try it · the simulation</p>
+        <div class="live interactive" id="try">
+          <img data-img="sim" class="try-still" alt="The simulation: the sleeve on an arm, a root being pulled, live readouts" />
+          <button class="try-start" id="try-start">Start the live simulation</button>
+          <p class="try-help">Put it on · hover a bud, <b>hold the left button</b> and drag to grow · hold <b>↑</b> (or <b>Hold: breathe in</b>) to breathe in, <b>↓</b> to breathe out · Finish · or press a <b>Scenario</b></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- the museum lobby (the presentation's start), a chapter page, and the simulation -->
+    <div id="lobby" class="lobby">
+      <div class="lb-head">
+        <svg class="lb-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" /><g><path d="M24 36 C24 28 23 20 24 11" /><path d="M24 36 C21 29 15 24 12 17" /><path d="M24 36 C27 29 33 24 36 17" /><path d="M24 36 C19 33 13 32 9 28" /><path d="M24 36 C29 33 35 32 39 28" /></g><rect x="13" y="35" width="22" height="5" rx="2.5" /></svg>
+        <div><p>Studilac · a museum exhibit</p><h1>Shaped <em>Breath</em></h1><span>Look around. Click what you want to see.</span></div>
+      </div>
+      <aside class="lb-side" id="lb-side"><button class="lb-menu-toggle" id="lb-menu-toggle" aria-label="The presentation, as a list">☰ Presentation</button><nav class="lb-menu" id="lb-menu"></nav></aside>
+      <div class="lb-loading" id="lb-loading"><b>Entering the museum…</b><span id="lb-loading-text">the room</span></div>
+    </div>
+    <div id="reader" class="reader" hidden>
+      <header class="rd-head"><button id="rd-back">← Back to the museum</button><div><p id="rd-eyebrow"></p><h1 id="rd-title"></h1></div></header>
+      <div class="rd-pages" id="rd-pages"></div>
+      <footer class="rd-foot"><button id="rd-next"></button><button onclick="document.getElementById('rd-back').click()">Back to the museum</button></footer>
+    </div>
+    <div id="simview" class="simview" hidden><button id="sv-back">← Back to the museum</button></div>
+
+    <div class="nav"><button id="prev" aria-label="Previous slide">← prev</button><button id="next" aria-label="Next slide">next →</button><button id="fs" aria-label="Fullscreen">fullscreen</button></div>
+    <div class="count" id="count"></div>
+    <div class="foot"><i id="bar"></i></div>
+
+  
+</body></html>

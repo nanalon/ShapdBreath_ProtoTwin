@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaped Breath — the museum</title>
+<style>
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#eeedea;font-family:Inter,"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#2b2a28}
+canvas{display:block;touch-action:none}
+.serif{font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;font-weight:400}
+em.p{color:#c4587a;font-style:italic}
+#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f4f3f0;z-index:5}
+#intro .card{max-width:600px;padding:40px 48px}
+#intro .eb{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#c4587a;margin-bottom:14px}
+#intro h1{font:400 84px/1 "Instrument Serif","Iowan Old Style",Georgia,serif;margin:0 0 14px}
+#intro p{font-size:16px;line-height:1.55;color:#55534f;margin:0 0 10px}
+#intro ol{margin:12px 0 26px;padding-left:20px;color:#55534f;font-size:15px;line-height:1.7}
+#go{font:600 16px Inter,system-ui,sans-serif;padding:15px 30px;border-radius:999px;border:0;background:#2b2a28;color:#fff;cursor:pointer}
+#go:disabled{opacity:.5;cursor:wait}
+.vr{font:600 16px Inter,system-ui,sans-serif;padding:15px 26px;border-radius:999px;border:1.5px solid #c4587a;background:#fff;color:#c4587a;cursor:pointer;margin-left:8px}
+#vrTop{position:fixed;right:18px;top:12px;z-index:3;padding:10px 18px;font-size:13px}
+#title{position:fixed;left:18px;top:12px;font:400 28px "Instrument Serif",Georgia,serif;pointer-events:none}
+#help{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font:12px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#4a4844;background:rgba(255,255,255,.86);padding:8px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
+#help b{color:#000}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-8px);opacity:0;transition:.35s;font:500 15px Inter,system-ui,sans-serif;background:#2b2a28;color:#fff;padding:10px 18px;border-radius:999px;pointer-events:none;max-width:80vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#dockUI{position:fixed;right:18px;top:50%;transform:translateY(-50%);width:250px;background:rgba(255,255,255,.92);border-radius:22px;padding:20px 20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.08);user-select:none}
+#dockUI h3{margin:0 0 4px;font:400 30px/1.05 "Instrument Serif",Georgia,serif}
+#dockUI .s{font-size:13px;color:#6b6863;margin:0 0 14px;line-height:1.45}
+.ring{position:relative;width:150px;height:150px;margin:0 auto 10px}
+.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:#eee9e6}
+.ring .fill{stroke:#e9b6c5;stroke-linecap:round;stroke-dasharray:251.3;transition:stroke .3s}
+.ring.in .fill{stroke:#c4587a}.ring.out .fill{stroke:#9fb3c8}
+.ring .w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring b{font:400 22px "Instrument Serif",Georgia,serif}.ring small{font-size:12px;color:#8b8883}
+.row{display:flex;gap:8px;margin:8px 0}
+.row button,#wearBtn{flex:1;font:600 13px Inter,system-ui,sans-serif;padding:11px 8px;border-radius:12px;border:1px solid #e3dfdb;background:#fff;color:#2b2a28;cursor:pointer}
+.row button:active{background:#f6e3e9}
+#inBtn{border-color:#e9b6c5}#outBtn{border-color:#c8d3de}
+#wearBtn{width:100%;background:#2b2a28;color:#fff;border:0;margin-top:6px;padding:13px}
+#wearBtn:disabled{opacity:.35;cursor:default}
+#newBtn{font-size:12px}
+#dockStats{font:12px "JetBrains Mono",ui-monospace,monospace;color:#77746f;text-align:center;margin:6px 0 4px}
+#count{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font:400 200px "Instrument Serif",Georgia,serif;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.25);pointer-events:none}
+#count.pop{animation:pop 1s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:.0}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+#flash.on{animation:fl .8s ease-out}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(40,38,36,.55);display:flex;align-items:center;justify-content:center;z-index:4}
+.modal .box{background:#fbfaf8;border-radius:18px;padding:18px;max-width:min(880px,92vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#photoImg{display:block;max-width:100%;max-height:70vh;border-radius:6px}
+.mrow{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;align-items:center}
+.mrow p{margin:0 auto 0 4px;font-size:14px;color:#6b6863}
+.btn{font:600 14px Inter,system-ui,sans-serif;padding:11px 18px;border-radius:999px;border:1px solid #ddd8d3;background:#fff;color:#2b2a28;cursor:pointer;text-decoration:none}
+.btn.dark{background:#2b2a28;color:#fff;border-color:#2b2a28}
+#chapImg{display:block;width:100%;border-radius:8px}
+#chapNo{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.1em;color:#c4587a;margin:16px 4px 4px;text-transform:uppercase}
+#chapHead{font:400 32px/1.1 "Instrument Serif",Georgia,serif;margin:0 4px 8px}
+#chapText{font-size:15px;line-height:1.6;color:#55534f;margin:0 4px}
+</style></head><body>
+<div id="title">Shaped <em class="p">Breath</em></div>
+<div id="intro"><div class="card">
+ <div class="eb">ASSIGNMENT 02 · THE MUSEUM</div>
+ <h1>Shaped <em class="p">Breath</em></h1>
+ <p>Grow it with your hand. Shape it with your <em class="p serif" style="font-size:19px">breath</em>.</p>
+ <ol>
+  <li>Walk to the device on the right. The sleeve lifts off its steel rod and wraps your arm.</li>
+  <li>Press on a bud and pull: a root grows where you pull. Hold <b>Space</b> to breathe in (it swells), <b>Shift</b> to breathe out (it slims).</li>
+  <li>Wear it to the visitors, stand on the pink place, and click the camera for your photo with them.</li>
+ </ol>
+ <p style="font-size:13px;color:#8b8883">Drag to look around · WASD to walk · click the posters to open each chapter.</p>
+ <button id="go" disabled>Loading the visitors…</button> <button id="vrGo" class="vr" hidden>Enter in VR (Quest)</button>
+</div></div>
+<div id="dockUI" hidden>
+ <h3>Grow your sleeve</h3>
+ <p class="s">Press on a bud and pull. While you pull, your breath sets how thick it grows.</p>
+ <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40"/><circle class="fill" id="ringFill" cx="50" cy="50" r="40"/></svg><div class="w"><b id="ringWord">steady</b><small id="ringSub">medium</small></div></div>
+ <div class="row"><button id="inBtn">Breathe in<br><small>hold · Space</small></button><button id="outBtn">Breathe out<br><small>hold · Shift</small></button></div>
+ <div id="dockStats"></div>
+ <button id="wearBtn" disabled>Wear it to the visitors →</button>
+ <div class="row"><button id="newBtn">New sleeve (it lets go)</button></div>
+</div>
+<div id="help" hidden></div>
+<button id="vrTop" class="vr" hidden>Enter VR</button>
+<div id="toast"></div>
+<div id="count"></div>
+<div id="flash"></div>
+<div class="modal" id="photo" hidden><div class="box"><img id="photoImg" alt="Your photo with the visitors">
+ <div class="mrow"><p>It is pinned on the visitors' wall too (left wall, by the entrance).</p><a class="btn dark" id="photoDl">Download the photo</a><button class="btn" id="photoClose">Back to the museum</button></div></div></div>
+<div class="modal" id="chapter" hidden><div class="box"><img id="chapImg" alt=""><div id="chapNo"></div><h2 id="chapHead"></h2><p id="chapText"></p>
+ <div class="mrow"><button class="btn dark" id="chapClose">Back to the museum</button></div></div></div>
+<!--APP-->
+</body></html>
